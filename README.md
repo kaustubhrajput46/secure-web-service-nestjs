@@ -1,13 +1,37 @@
-# Secure Web Service - Security Vulnerability Demonstration
+<div align="center">
+  <h1>🛡️ Secure Web Service</h1>
+  <h3>Enterprise Security Vulnerability & Mitigation Framework</h3>
+  
+  <p>
+    <img src="https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
+    <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
+    <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
+    <img src="https://img.shields.io/badge/OWASP-000000?style=for-the-badge&logo=owasp&logoColor=white" />
+  </p>
+</div>
 
-A NestJS application demonstrating common web security vulnerabilities and their proper mitigations.
+<hr/>
 
-## 🎯 Purpose
+## 🎯 Executive Summary
 
-This application serves as an educational tool to demonstrate:
-- **Cross-Site Scripting (XSS)** vulnerabilities and prevention
-- **Dynamic Code Evaluation** vulnerabilities and safe alternatives
-- Security best practices in web application development
+This enterprise-grade NestJS application serves as a practical demonstration framework for identifying and mitigating critical web security vulnerabilities (aligned with OWASP Top 10). It highlights advanced defensive programming techniques including request sanitization, dynamic code evaluation prevention, and strict Content Security Policy (CSP) enforcement.
+
+## 🏗️ Architecture & Request Flow
+
+```mermaid
+graph TD
+    Client[Web Client / API Consumer] -->|HTTP Request| Helmet[Helmet Security Middleware]
+    Helmet -->|CSP / XSS Headers| Validator[class-validator DTOs]
+    Validator -->|Sanitized Input| Controller[NestJS Controller]
+    
+    subgraph Mitigation Layer
+        Controller -->|Unsafe Route| Vulnerable[Vulnerable Implementation]
+        Controller -->|Safe Route| Secure[Secure Implementation]
+    end
+    
+    Vulnerable -.->|Potential Exploit| Exploit[XSS / Eval Injection]
+    Secure -->|Blocked/Escaped| Safe[Safe Response]
+```
 
 ## 🚨 Security Vulnerabilities Demonstrated
 
